@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задание 1 ОГЭ — Объём текста</title>
+<style>
+  :root {
+    --bg-1: #f2fafd;
+    --bg-2: #e3f4fb;
+    --glass: rgba(255, 255, 255, 0.72);
+    --border: rgba(120, 180, 215, 0.35);
+    --accent-1: #17b8a6;
+    --accent-2: #3a9fd1;
+    --accent-3: #6a5cf0;
+    --text: #1f3a4d;
+    --text-soft: #5c7a8e;
+    --green: #2fae7a;
+    --red: #d95c5c;
+    --yellow: #d9a93a;
+    --radius: 22px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', 'Inter', 'Trebuchet MS', Arial, sans-serif;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 30px 20px 70px;
+    color: var(--text);
+    line-height: 1.65;
+    min-height: 100vh;
+    background:
+      radial-gradient(900px 550px at 8% -8%, rgba(74, 168, 240, 0.20), transparent 60%),
+      radial-gradient(800px 550px at 105% 8%, rgba(124, 108, 240, 0.16), transparent 55%),
+      radial-gradient(750px 450px at 50% 115%, rgba(56, 225, 198, 0.18), transparent 60%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2));
+    background-attachment: fixed;
+  }
+
+  h1 {
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.95em;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 0;
+    margin-bottom: 30px;
+  }
+
+  h2 {
+    font-size: 1.2em;
+    margin-top: 0;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #1f6f9c;
+  }
+
+  .card {
+    background: var(--glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: var(--radius);
+    padding: 26px 28px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    box-shadow: 0 14px 34px rgba(58, 120, 160, 0.14), inset 0 1px 0 rgba(255,255,255,0.7);
+    animation: rise 0.6s ease both;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .definition {
+    background: linear-gradient(135deg, rgba(74,168,240,0.16), rgba(124,108,240,0.10));
+    border-left: 4px solid var(--accent-2);
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 0.98em;
+  }
+
+  .definition b { color: #0e7aa0; }
+
+  .formula-box {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(120, 180, 215, 0.3);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: center;
+    font-size: 1.15em;
+    font-weight: 600;
+    color: #1f6f9c;
+  }
+
+  table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+    margin: 14px 0;
+    border-radius: 14px;
+    overflow: hidden;
+    font-size: 0.93em;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  th {
+    background: linear-gradient(135deg, rgba(23,184,166,0.22), rgba(58,159,209,0.22));
+    color: #17506e;
+    padding: 11px 13px;
+    text-align: left;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+
+  td {
+    padding: 10px 13px;
+    border-bottom: 1px solid rgba(120, 180, 215, 0.2);
+  }
+
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: rgba(240, 250, 255, 0.6); }
+
+  code, pre {
+    background: rgba(23, 184, 166, 0.10);
+    color: #0e7a6e;
+    padding: 2px 8px;
+    border-radius: 7px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.9em;
+  }
+
+  pre {
+    padding: 16px 18px;
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px dashed rgba(23, 184, 166, 0.35);
+    line-height: 1.6;
+    background: rgba(255, 255, 255, 0.65);
+  }
+
+  .question {
+    margin: 18px 0;
+    padding: 18px 20px;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 18px;
+    border: 1px solid rgba(120, 180, 215, 0.25);
+    transition: border-color 0.25s;
+  }
+
+  .question:hover { border-color: rgba(58, 159, 209, 0.5); }
+
+  .question p { font-weight: 600; margin: 0 0 12px; color: #234a60; }
+
+  .option {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+    padding: 11px 15px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(120, 180, 215, 0.3);
+    background: rgba(255, 255, 255, 0.6);
+    transition: all 0.2s ease;
+  }
+
+  .option:hover {
+    background: rgba(74, 168, 240, 0.10);
+    border-color: rgba(58, 159, 209, 0.6);
+    transform: translateX(4px);
+  }
+
+  .option input { margin-right: 9px; accent-color: var(--accent-1); }
+
+  .option.correct {
+    background: rgba(70, 211, 154, 0.18);
+    border-color: var(--green);
+    box-shadow: 0 0 0 1px var(--green) inset;
+  }
+
+  .option.wrong {
+    background: rgba(240, 122, 122, 0.16);
+    border-color: var(--red);
+    box-shadow: 0 0 0 1px var(--red) inset;
+  }
+
+  .input-group {
+    margin: 20px 0 10px;
+  }
+
+  .input-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #234a60;
+  }
+
+  .answer-input {
+    width: 100%;
+    max-width: 300px;
+    padding: 13px 16px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(120, 180, 215, 0.4);
+    background: rgba(255, 255, 255, 0.85);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.15em;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .answer-input:focus {
+    border-color: var(--accent-2);
+    box-shadow: 0 0 0 3px rgba(58, 159, 209, 0.18);
+  }
+
+  .answer-input.correct {
+    border-color: var(--green);
+    background: rgba(70, 211, 154, 0.12);
+    color: var(--green);
+  }
+
+  .answer-input.wrong {
+    border-color: var(--red);
+    background: rgba(240, 122, 122, 0.10);
+    color: var(--red);
+  }
+
+  .explain {
+    display: none;
+    margin-top: 12px;
+    padding: 13px 17px;
+    background: rgba(240, 200, 106, 0.16);
+    border-left: 3px solid var(--yellow);
+    border-radius: 10px;
+    font-size: 0.93em;
+    color: #6b5a2a;
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 26px;
+  }
+
+  button {
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2) 60%, var(--accent-3));
+    color: #fff;
+    border: none;
+    padding: 14px 38px;
+    border-radius: 30px;
+    font-size: 1em;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow: 0 10px 26px rgba(58, 159, 209, 0.3);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(58, 159, 209, 0.42);
+  }
+
+  button:active { transform: translateY(0); }
+
+  button.secondary {
+    background: #fff;
+    color: var(--accent-2);
+    border: 1.5px solid var(--accent-2);
+    box-shadow: none;
+  }
+
+  button.secondary:hover {
+    background: #eef8fd;
+    box-shadow: none;
+  }
+
+  ul, ol { padding-left: 22px; }
+  li { margin: 7px 0; }
+
+  .emoji-big { font-size: 1.25em; }
+
+  .footer-note {
+    text-align: center;
+    color: var(--text-soft);
+    font-size: 0.88em;
+    margin-top: 44px;
+    letter-spacing: 0.5px;
+  }
+
+  .highlight {
+    background: rgba(23, 184, 166, 0.14);
+    padding: 1px 6px;
+    border-radius: 6px;
+    color: #0e7a6e;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<h1>Задание 1 ОГЭ: Объём текста</h1>
+<p class="subtitle">Интерактивная теория и мини-тест</p>
+
+<div class="card">
+  <h2><span class="emoji-big">📌</span> Что нужно знать</h2>
+  <p>В задании 1 просят найти <b>объём текста</b> в битах, байтах или Кбайтах. Всё решается одной простой формулой.</p>
+  
+  <div class="formula-box">
+    Объём = (Количество символов) × (Вес одного символа)
+  </div>
+
+  <p>Вес одного символа обычно измеряется в <b>битах</b>. Обычно в задании сказано, что текст закодирован в <b>16-битной кодировке</b> (Unicode) или <b>8-битной</b> (ASCII).</p>
+</div>
+
+<div class="card">
+  <h2><span class="emoji-big">📏</span> Единицы измерения</h2>
+  <table>
+    <tr><th>Единица</th><th>Сколько в ней</th></tr>
+    <tr><td>1 бит</td><td>Минимум (0 или 1)</td></tr>
+    <tr><td>1 байт</td><td>8 бит</td></tr>
+    <tr><td>1 Кбайт</td><td>1024 байт</td></tr>
+  </table>
+  <p style="margin-top: 12px;"><b>Важно:</b> если ответ нужно дать в Кбайтах, сначала считаешь в битах, потом делишь на 8 (получаешь байты), потом делишь на 1024 (получаешь Кбайты).</p>
+</div>
+
+<div class="card">
+  <h2><span class="emoji-big">💡</span> Разбор примера</h2>
+  <p><b>Задача:</b> Статья содержит 2048 символов. Каждый символ кодируется 16 битами. Найдите объём статьи в Кбайтах.</p>
+  <ol>
+    <li>Считаем общий объём в битах: 2048 × 16 = <span class="highlight">32768 бит</span>.</li>
+    <li>Переводим в байты: 32768 ÷ 8 = <span class="highlight">4096 байт</span>.</li>
+    <li>Переводим в Кбайты: 4096 ÷ 1024 = <span class="highlight">4 Кбайта</span>.</li>
+  </ol>
+  <p><b>Ответ:</b> 4</p>
+</div>
+
+<div class="card">
+  <h2><span class="emoji-big">🎯</span> Тренажёр с мгновенной проверкой</h2>
+  <p>Выбери ответ — он сразу подсветится, появится разбор.</p>
+
+  <div class="question" data-correct="B">
+    <p>1. Сколько бит в 1 байте?</p>
+    <label class="option"><input type="radio" name="q1" value="A"> А) 4</label>
+    <label class="option"><input type="radio" name="q1" value="B"> Б) 8</label>
+    <label class="option"><input type="radio" name="q1" value="C"> В) 16</label>
+    <div class="explain">В одном байте ровно 8 бит.</div>
+  </div>
+
+  <div class="question" data-correct="A">
+    <p>2. Сколько байт в 1 Кбайте?</p>
+    <label class="option"><input type="radio" name="q2" value="A"> А) 1024</label>
+    <label class="option"><input type="radio" name="q2" value="B"> Б) 1000</label>
+    <label class="option"><input type="radio" name="q2" value="C"> В) 512</label>
+    <div class="explain">1 Кбайт = 1024 байт. Это не 1000, а именно 1024 (2 в 10-й степени).</div>
+  </div>
+
+  <div class="question" data-correct="C">
+    <p>3. Текст содержит 100 символов, каждый по 8 бит. Какой объём в битах?</p>
+    <label class="option"><input type="radio" name="q3" value="A"> А) 108</label>
+    <label class="option"><input type="radio" name="q3" value="B"> Б) 200</label>
+    <label class="option"><input type="radio" name="q3" value="C"> В) 800</label>
+    <div class="explain">100 × 8 = 800 бит.</div>
+  </div>
+
+  <div class="question" data-correct="B">
+    <p>4. Текст содержит 512 символов, каждый по 16 бит. Какой объём в байтах?</p>
+    <label class="option"><input type="radio" name="q4" value="A"> А) 512</label>
+    <label class="option"><input type="radio" name="q4" value="B"> Б) 1024</label>
+    <label class="option"><input type="radio" name="q4" value="C"> В) 2048</label>
+    <div class="explain">512 × 16 = 8192 бит. 8192 ÷ 8 = 1024 байта.</div>
+  </div>
+
+  <div class="question" data-correct="A">
+    <p>5. Текст содержит 4096 символов, каждый по 8 бит. Какой объём в Кбайтах?</p>
+    <label class="option"><input type="radio" name="q5" value="A"> А) 4</label>
+    <label class="option"><input type="radio" name="q5" value="B"> Б) 8</label>
+    <label class="option"><input type="radio" name="q5" value="C"> В) 16</label>
+    <div class="explain">4096 × 8 = 32768 бит. 32768 ÷ 8 = 4096 байт. 4096 ÷ 1024 = 4 Кбайта.</div>
+  </div>
+
+  <div class="question" data-correct="C">
+    <p>6. Текст содержит 2048 символов, каждый по 16 бит. Какой объём в Кбайтах?</p>
+    <label class="option"><input type="radio" name="q6" value="A"> А) 2</label>
+    <label class="option"><input type="radio" name="q6" value="B"> Б) 8</label>
+    <label class="option"><input type="radio" name="q6" value="C"> В) 4</label>
+    <div class="explain">2048 × 16 = 32768 бит. 32768 ÷ 8 = 4096 байт. 4096 ÷ 1024 = 4 Кбайта.</div>
+  </div>
+
+  <div class="question" data-correct="B">
+    <p>7. Сколько бит в 2 Кбайтах?</p>
+    <label class="option"><input type="radio" name="q7" value="A"> А) 2048</label>
+    <label class="option"><input type="radio" name="q7" value="B"> Б) 16384</label>
+    <label class="option"><input type="radio" name="q7" value="C"> В) 8192</label>
+    <div class="explain">2 Кбайт = 2 × 1024 = 2048 байт. 2048 × 8 = 16384 бит.</div>
+  </div>
+
+  <div class="question" data-correct="A">
+    <p>8. Текст из 1024 символов занимает 2 Кбайта. Сколько бит весит один символ?</p>
+    <label class="option"><input type="radio" name="q8" value="A"> А) 16</label>
+    <label class="option"><input type="radio" name="q8" value="B"> Б) 8</label>
+    <label class="option"><input type="radio" name="q8" value="C"> В) 32</label>
+    <div class="explain">2 Кбайта = 2048 байт = 16384 бит. 16384 ÷ 1024 = 16 бит.</div>
+  </div>
+
+  <div class="btn-row">
+    <button onclick="resetAnswers()">Сбросить</button>
+  </div>
+</div>
+
+<p class="footer-note">Удачи на ОГЭ!</p>
+
+<script>
+document.querySelectorAll('.question').forEach(q => {
+  const correct = q.dataset.correct;
+  const explain = q.querySelector('.explain');
+  q.querySelectorAll('input[type="radio"]').forEach(input => {
+    input.addEventListener('change', () => {
+      const options = q.querySelectorAll('.option');
+      options.forEach(o => o.classList.remove('correct', 'wrong'));
+      const label = input.closest('.option');
+      if (input.value === correct) {
+        label.classList.add('correct');
+      } else {
+        label.classList.add('wrong');
+        options.forEach(o => {
+          if (o.querySelector('input').value === correct) o.classList.add('correct');
+        });
+      }
+      explain.style.display = 'block';
+    });
+  });
+});
+
+function resetAnswers() {
+  document.querySelectorAll('input[type="radio"]').forEach(i => i.checked = false);
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('correct', 'wrong'));
+  document.querySelectorAll('.explain').forEach(e => e.style.display = 'none');
+}
+</script>
+
+</body>
+</html>
